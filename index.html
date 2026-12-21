@@ -138,7 +138,7 @@ input:focus-visible{outline:3px solid #fff;outline-offset:3px}
     </section>
 
     <section id="v-pregunta" hidden>
-      <h1 tabindex="-1">¿Mi Amor, Te Gustaría Ser Mi Novia?</h1>
+      <h1 tabindex="-1">¿Mi Amor,</n>Te Gustaría Ser Mi Novia?</n></h1>
       <div class="clave"></div>
       <p>Piénsalo bien. El candado te está mirando.</p>
       <div class="act"><button id="si" data-go="si">Sí</button><button id="no" data-go="no">No</button></div>
@@ -221,7 +221,7 @@ input:focus-visible{outline:3px solid #fff;outline-offset:3px}
         ir(n === 1 ? 'p2' : 'pregunta');
         return;
       }
-      error.textContent = 'Incorrecto, intenta de nuevo.';
+      error.textContent = 'Incorrecto, Intenta de Nuevo.';
       $('app').classList.add('mal');
       try { navigator.vibrate?.(200); } catch {}
       campo.select();
