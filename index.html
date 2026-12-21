@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff7f93">
+<title>Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}[hidden]{display:none!important}
+:root{color-scheme:light;--wine:#5a0d2a;--deep:#430720;--cream:#fff1e6;--gold:#ffc94a;--coral:#ff6f7d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--wine);color:var(--cream);font:500 18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+.stage{position:relative;flex:none;height:clamp(230px,43vh,420px);background:linear-gradient(#ff7f93,#ffb59e 60%,#ffd9b0);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:620px;margin:auto;padding-block:20px 36px;padding-left:max(5vw,22px,env(safe-area-inset-left,0px));padding-right:max(5vw,22px,env(safe-area-inset-right,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+section{flex:1;display:flex;flex-direction:column;text-align:center;animation:in .5s ease-out}
+h1{font:800 clamp(34px,10vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 14px;text-wrap:balance;outline:none}
+p{margin:0 0 14px;text-wrap:pretty}
+.carta{text-align:left}
+.nota{font-size:14px;opacity:.75}
+.act{margin-top:auto;padding-top:18px;display:flex;gap:14px;align-items:center;justify-content:center}
+button{font:800 22px/1 "Baloo 2",system-ui,sans-serif;min-height:60px;padding:8px 28px;border:0;border-radius:30px;background:var(--gold);color:var(--deep);box-shadow:0 5px 0 #c98a1c;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c98a1c}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wide{width:100%}
+#si{flex:1.4}
+#si:has(+ [hidden]){font-size:30px;min-height:76px}
+#no{flex:1;background:var(--deep);color:var(--cream);box-shadow:0 5px 0 #2b0313}
+.code{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,104px);justify-content:center;gap:4px;margin:6px 0 16px;padding:12px 8px;border-radius:16px;background:var(--gold)}
+.code span{display:block;height:58px;overflow:hidden;border-radius:7px;background:linear-gradient(#2b0313,#6b1736 50%,#2b0313);font:800 clamp(24px,7.4vw,34px)/60px "Baloo 2",system-ui,sans-serif}
+.code b{display:block;font-weight:800;animation:dial .6s cubic-bezier(.2,.9,.3,1.2) both}
+.cara,.abre{display:none}
+[data-v=inicio] .c1,[data-v=pregunta] .c2,[data-v=no] .c3,[data-v=si] .c4{display:block}
+.arco{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:236px 150px}
+[data-v=si] .arco{transform:translateY(-24px) rotate(16deg)}
+[data-v=no] .lock{animation:nope .5s 2}
+.lock{transform-origin:200px 210px}
+#lluvia{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#lluvia svg{position:absolute;top:-50px;animation:cae linear both}
+.clave{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
+.clave span{width:58px;height:44px;border-radius:12px;background:var(--deep);border:2px dashed #a8476a;font:800 24px/42px "Baloo 2",system-ui,sans-serif}
+.clave .ok{background:var(--gold);border:2px solid var(--gold);color:var(--deep)}
+form{display:grid;gap:14px;justify-items:center}
+label{font-weight:700}
+input{width:150px;height:76px;border:4px solid var(--gold);border-radius:20px;background:var(--cream);color:var(--deep);text-align:center;font:800 42px/1 "Baloo 2",system-ui,sans-serif}
+input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.error{min-height:29px;margin:0;font-weight:700;color:#ffc2c2}
+.mal input{border-color:var(--coral)}
+.code .ult{background:linear-gradient(#c22f4c,#ff6f7d 50%,#c22f4c)}
+[data-v=p1] .c1,[data-v=p2] .c1,#app.mal .c3{display:block}
+#app.mal .c1{display:none}
+#app.mal .lock{animation:nope .5s 2}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes dial{from{transform:translateY(100%)}}
+@keyframes nope{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes cae{to{transform:translateY(calc(100vh + 120px)) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#lluvia{display:none}}
+</style>
+</head>
+<body>
+
+<div id="app" data-v="inicio">
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+      <path d="M0 205C70 160 130 200 200 178S330 150 400 190V300H0Z" fill="#f0708a"/>
+      <path d="M0 240C90 200 150 245 230 222S350 205 400 232V300H0Z" fill="#b93561"/>
+      <path d="M0 278C110 258 280 258 400 278V301H0Z" fill="#5a0d2a"/>
+    </svg>
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdf7e"/><stop offset="1" stop-color="#ffb938"/></linearGradient>
+        <clipPath id="cuerpo"><rect x="142" y="142" width="116" height="100" rx="26"/></clipPath>
+      </defs>
+      <circle cx="200" cy="140" r="122" fill="#ffe9c4" opacity=".75"/>
+      <ellipse cx="212" cy="286" rx="138" ry="9" fill="#3a0519"/>
+      <rect x="92" y="196" width="216" height="90" rx="8" fill="#ff6f7d"/>
+      <path d="M262 196h38a8 8 0 0 1 8 8v74a8 8 0 0 1-8 8h-52Z" fill="#dc4a63"/>
+      <rect x="182" y="196" width="36" height="90" fill="#fff1e6"/>
+      <rect x="80" y="172" width="240" height="38" rx="9" fill="#ff8c94"/>
+      <path d="M272 172h39a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9h-45Z" fill="#e85a70"/>
+      <rect x="180" y="172" width="40" height="38" fill="#fff"/>
+      <path d="M84 176h92" stroke="#ffc2c2" stroke-width="4" stroke-linecap="round"/>
+      <g class="lock">
+        <path class="arco" d="M164 156v-44a36 36 0 0 1 72 0v44" fill="none" stroke="#8d93ad" stroke-width="17" stroke-linecap="round"/>
+        <rect x="149" y="150" width="116" height="100" rx="26" fill="#a32c4c" opacity=".45"/>
+        <rect x="142" y="142" width="116" height="100" rx="26" fill="url(#oro)"/>
+        <g clip-path="url(#cuerpo)"><path d="M258 142v100H150c60 0 92-30 92-100Z" fill="#ee9d25" opacity=".6"/></g>
+        <path d="M156 164q4-10 14-11" stroke="#fff6d8" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="163" cy="205" r="9" fill="#ff7f75" opacity=".75"/><circle cx="237" cy="205" r="9" fill="#ff7f75" opacity=".75"/>
+        <g fill="none" stroke="#430720" stroke-width="5" stroke-linecap="round">
+          <g class="cara c1"><path d="M177 184v8M223 184v8M188 204q12 12 24 0"/></g>
+          <g class="cara c2"><circle cx="177" cy="188" r="9" fill="#430720"/><circle cx="223" cy="188" r="9" fill="#430720"/><path d="M191 210q9 7 18 0"/><g fill="#fff" stroke="none"><circle cx="181" cy="184" r="4"/><circle cx="227" cy="184" r="4"/></g></g>
+          <g class="cara c3"><path d="M167 176l20 5M233 170l-20 6M177 191v4M223 190v4M189 214q10-7 22-2"/></g>
+          <g class="cara c4"><path d="M168 191q9-12 18 0M214 191q9-12 18 0"/><path d="M185 202h30q-3 20-15 20t-15-20Z" fill="#430720"/></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main aria-live="polite">
+    <section id="v-inicio">
+      <!-- EDITAR 1: saludo -->
+      <h1 tabindex="-1">Gaby, Mi Sol</h1>
+      <div class="carta">
+        <!-- EDITAR 2: texto de inicio. Un <p>...</p> por párrafo -->
+        <p>Esta cajita tiene algo especial para ti, pero el candado no se abre con fuerza ni adivinando.</p>
+        <p>Antes quiero decirte algo que llevo tiempo pensando: Contigo todo se siente más bonito, espero nos sigamos amando de esta manera y quiero que sigamos sumando días así.</p>
+      </div>
+      <div class="act"><button class="wide" id="siguiente" data-go="p1">Siguiente</button></div>
+    </section>
+
+    <section id="v-p1" hidden>
+      <!-- EDITAR 5: pregunta 1 (la respuesta se cambia abajo, en CLAVE) -->
+      <h1 tabindex="-1">¿Qué día es el cumpleaños de Frank?</h1>
+      <div class="clave"></div>
+      <form data-p="1" novalidate>
+        <label for="r1">Escribe solo el número del día</label>
+        <input id="r1" type="text" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="go">
+        <p class="error" role="alert"></p>
+        <button class="wide" id="ok1">Comprobar</button>
+      </form>
+    </section>
+
+    <section id="v-p2" hidden>
+      <!-- EDITAR 6: pregunta 2 (la respuesta se cambia abajo, en CLAVE) -->
+      <h1 tabindex="-1">¿Qué día es tu cumpleaños?</h1>
+      <div class="clave"></div>
+      <form data-p="2" novalidate>
+        <label for="r2">Escribe solo el número del día</label>
+        <input id="r2" type="text" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="go">
+        <p class="error" role="alert"></p>
+        <button class="wide" id="ok2">Comprobar</button>
+      </form>
+    </section>
+
+    <section id="v-pregunta" hidden>
+      <h1 tabindex="-1">¿Mi Amor, Te Gustaría Ser Mi Novia?</h1>
+      <div class="clave"></div>
+      <p>Piénsalo bien. El candado te está mirando.</p>
+      <div class="act"><button id="si" data-go="si">Sí</button><button id="no" data-go="no">No</button></div>
+    </section>
+
+    <section id="v-no" hidden>
+      <h1 tabindex="-1">Respuesta Incorrecta</h1>
+      <p>En serio, ¿a estas alturas me estás diciendo que no? Inténtalo de nuevo.</p>
+      <div class="act"><button class="wide" id="volver" data-go="pregunta">Volver a intentar</button></div>
+    </section>
+
+    <section id="v-si" hidden>
+      <h1 tabindex="-1">¡Dijiste que sí!</h1>
+      <!-- EDITAR 3: texto final -->
+      <p>Me acabas de hacer muy feliz. Ahora sí, abre tu cajita con esta combinación:</p>
+      <div class="code" id="code" role="img"></div>
+      <p>Gira los números en este orden, de izquierda a derecha.</p>
+    </section>
+  </main>
+</div>
+<div id="lluvia" aria-hidden="true"></div>
+
+<script>
+{
+  // EDITAR 4: combinación del candado
+  const CLAVE = ['19', '20', '10']; // respuesta 1, respuesta 2, número final
+  const VISTAS = ['inicio', 'p1', 'p2', 'pregunta', 'no', 'si'];
+  const PASO = { inicio: 0, p1: 0, p2: 1, pregunta: 2, no: 2, si: 3 };
+  const $ = id => document.getElementById(id);
+  let actual = 'inicio', sinNo = false, avance = 0;
+  const avanzar = n => { avance = Math.max(avance, n); };
+
+  const lluvia = () => {
+    const colores = ['#ff6f7d', '#ffc94a', '#fff1e6', '#ff9fb0'];
+    $('lluvia').innerHTML = Array.from({ length: 26 }, (_, i) =>
+      `<svg width="${18 + i % 4 * 7}" viewBox="0 0 24 22" style="left:${(i * 37) % 97}%;animation-duration:${3 + i % 5 * .6}s;animation-delay:${(i % 9) * .25}s"><path fill="${colores[i % 4]}" d="M12 22C-8 9 4-5 12 4c8-9 20 5 0 18Z"/></svg>`).join('');
+    setTimeout(() => { $('lluvia').innerHTML = ''; }, 8500);
+  };
+
+  const mostrar = v => {
+    if (!VISTAS.includes(v) || PASO[v] > avance) v = 'inicio';
+    if (v === actual) return;
+    actual = v;
+    VISTAS.forEach(x => { $('v-' + x).hidden = x !== v; });
+    $('app').dataset.v = v;
+    $('app').classList.remove('mal');
+    document.querySelectorAll('.clave').forEach(c => {
+      c.innerHTML = CLAVE.map((n, i) => i < Math.min(avance, 2) ? `<span class="ok">${n}</span>` : '<span>?</span>').join('');
+    });
+    if (v === 'no') sinNo = true;
+    $('no').hidden = sinNo; // tras el primer "No", solo queda el "Sí"
+    if (v === 'si') {
+      $('code').innerHTML = CLAVE.map((d, i) => `<span${i === CLAVE.length - 1 ? ' class="ult"' : ''}><b style="animation-delay:${.5 + i * .5}s">${d}</b></span>`).join('');
+      $('code').setAttribute('aria-label', 'Combinación: ' + CLAVE.join(', '));
+      lluvia();
+      try { navigator.vibrate?.([80, 60, 80, 60, 200]); } catch {}
+    }
+    scrollTo(0, 0);
+    $('v-' + v).querySelector('h1').focus({ preventScroll: true });
+  };
+
+  const ir = v => {
+    mostrar(v);
+    try { location.hash = v; } catch {}
+  };
+
+  document.querySelectorAll('form').forEach(f => {
+    const n = +f.dataset.p, campo = f.querySelector('input'), error = f.querySelector('.error');
+    campo.addEventListener('input', () => {
+      campo.value = campo.value.replace(/\D/g, '');
+      error.textContent = '';
+      $('app').classList.remove('mal');
+    });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!campo.value) { error.textContent = 'Escribe un número primero.'; campo.focus(); return; }
+      if (+campo.value === +CLAVE[n - 1]) {
+        campo.blur();
+        avanzar(n);
+        ir(n === 1 ? 'p2' : 'pregunta');
+        return;
+      }
+      error.textContent = 'Incorrecto, intenta de nuevo.';
+      $('app').classList.add('mal');
+      try { navigator.vibrate?.(200); } catch {}
+      campo.select();
+    });
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if (!b) return;
+    if (b.dataset.go === 'si') avanzar(3);
+    ir(b.dataset.go);
+  });
+  addEventListener('hashchange', () => mostrar(location.hash.slice(1) || 'inicio'));
+
+  // Al recargar, todo empieza de cero: sin respuestas guardadas y desde el inicio
+  const limpiar = () => document.querySelectorAll('form').forEach(f => f.reset());
+  limpiar();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  addEventListener('pageshow', e => { e.persisted ? location.reload() : limpiar(); });
+}
+</script>
+</body>
+</html>
